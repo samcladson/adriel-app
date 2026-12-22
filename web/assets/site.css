@@ -209,8 +209,9 @@ h3{font:700 19px/1.35 Lato,system-ui,sans-serif}
   .phone{width:min(300px,84%)}
   .hero-words{padding-top:clamp(20px,4vh,44px)}
   .hero-plant{height:min(41%,350px);bottom:112px}
-  .mood-window{height:660px;min-height:0}
-  .mood-window .scene img{inset:auto auto 0 -13%;width:126%;height:auto;aspect-ratio:390/844}
+  .mood-window{height:660px;min-height:0;width:min(480px,100%);margin-inline:auto;container-type:inline-size}
+  /* the hills sit above the verse, whatever the width */
+  .mood-window .scene img{--w:max(136cqw,440px);width:var(--w);height:auto;aspect-ratio:390/844;inset:calc(185px - var(--w)*1.0615) auto auto calc((100cqw - var(--w))/2)}
   .end{min-height:1000px;--land:42%}
   .panel{height:660px;border-radius:32px}
   .hours{height:340px;gap:3px;margin-inline:-6px}
