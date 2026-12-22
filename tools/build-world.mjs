@@ -1,4 +1,4 @@
-// Makes web/assets/world.js: the app's landscapes and plant, for the browser.
+// Makes tools/out/world.js (the app's landscapes, for build-places.mjs) and, for the page, web/assets/sun.js and icons.svg.
 //   node tools/build-world.mjs [path to the app]
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -9,7 +9,8 @@ const app = path.resolve(process.argv[2] ?? path.join(here, "../../adriel"), "sr
 const from = process.env.TOOLS ? path.join(process.env.TOOLS, "package.json") : import.meta.url;
 const esbuild = createRequire(from)("esbuild");
 const stub = path.join(here, "stubs/native.js");
-const out = path.join(here, "../web/assets/world.js");
+const out = path.join(here, "out/world.js");
+fs.mkdirSync(path.dirname(out), { recursive: true });
 await esbuild.build({
   entryPoints: [path.join(here, "world-entry.js")],
   bundle: true, format: "esm", minify: true, target: "es2019", outfile: out, treeShaking: true, legalComments: "none",
@@ -33,6 +34,13 @@ await esbuild.build({
   logLevel: "warning",
 });
 console.log("world.js", Math.round(fs.statSync(out).size / 1024), "KB");
+
+// Sunrise and sunset where the visitor is, worked out as the app does it.
+await esbuild.build({
+  stdin: { contents: `export { sunTimes, whereFromZone } from "./world/sun";`, resolveDir: app, loader: "ts" },
+  bundle: true, format: "esm", minify: true, treeShaking: true, target: "es2019", outfile: path.join(here, "../web/assets/sun.js"), define: { __DEV__: "false" },
+  plugins: [{ name: "stub", setup(b) { b.onResolve({ filter: /^(react|react-native|react-native-svg|expo.*)$/ }, () => ({ path: stub, sideEffects: false })); } }],
+});
 
 // The app's icons, as one sheet of symbols.
 const icons = ["book", "quote", "leaf", "hands", "heart", "flame", "seed", "steps", "adriel", "mail", "check", "sprout", "sunrise", "lock", "sun", "moonStar", "userX", "arrow", "bookmark", "eyeOff"];

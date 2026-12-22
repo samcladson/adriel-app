@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en" data-light="day">
+<html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Adriel: a quiet place to meet God each day</title>
@@ -15,208 +16,225 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#5C93AA">
+<meta name="theme-color" content="#1B3654">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/playfair-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/dawn.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="modulepreload" href="assets/world.js">
-<script type="module" src="assets/site.js"></script>
+<link rel="modulepreload" href="assets/land.js">
+<script type="module" src="assets/site.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<div class="world" aria-hidden="true"><canvas id="land"></canvas></div>
 
-<header class="stage hero" id="top">
-  <div class="sky" aria-hidden="true"><i class="stars"></i><i class="sun"></i><i class="moon"></i><i class="veil"></i></div>
-  <div class="land" aria-hidden="true"></div>
-  <div class="plant hero-plant" data-growth="41" role="img" aria-label="A young tree in blossom, standing in a meadow"></div>
-
-  <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Adriel, top of the page">
-      <svg viewBox="0 0 56 60" width="26" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" mask="url(#stones)" d="M3 30a25 25 0 1 1 50 0 25 25 0 1 1-50 0z"/><defs><mask id="stones" x="0" y="0" width="56" height="60" maskUnits="userSpaceOnUse"><rect width="56" height="60" fill="#fff"/><g transform="translate(28 33) scale(.6) translate(-28 -37.4)"><ellipse cx="28" cy="49" rx="20.5" ry="7.4"/><ellipse cx="27" cy="34.7" rx="14.2" ry="5.5" transform="rotate(-4 27 34.7)"/><ellipse cx="29.2" cy="22.8" rx="8.6" ry="4.5" transform="rotate(6 29.2 22.8)"/></g></mask></defs></svg>
-      <span>Adriel</span>
-    </a>
-    <div class="links"><a href="#today">Each day</a><a href="#moods">Moods</a><a href="#growing">Growing</a><a href="#plans">Plans</a></div>
-  </nav>
-
-  <div class="wrap hero-words">
-    <h1>Every faith begins as&nbsp;a&nbsp;seed.</h1>
-    <p class="lead">Two quiet minutes with God each day.<br>Watch what He grows in you.</p>
-    <p class="soon">Coming soon to iPhone and Android</p>
-  </div>
-
-  <div class="light-bar glass">
-    <div class="light-row"><output id="clock" for="hour">This is Adriel’s sky</output><button type="button" id="back-to-now" hidden>Back to now</button></div>
-    <input type="range" id="hour" min="0" max="24" step="0.25" value="9.5" aria-label="Time of day">
-  </div>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Adriel, top of the page"><svg viewBox="0 0 56 60" width="26" height="28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" mask="url(#stones)" d="M3 30a25 25 0 1 1 50 0 25 25 0 1 1-50 0z"/><defs><mask id="stones" x="0" y="0" width="56" height="60" maskUnits="userSpaceOnUse"><rect width="56" height="60" fill="#fff"/><g transform="translate(28 33) scale(.6) translate(-28 -37.4)"><ellipse cx="28" cy="49" rx="20.5" ry="7.4"/><ellipse cx="27" cy="34.7" rx="14.2" ry="5.5" transform="rotate(-4 27 34.7)"/><ellipse cx="29.2" cy="22.8" rx="8.6" ry="4.5" transform="rotate(6 29.2 22.8)"/></g></mask></defs></svg><span>Adriel</span></a>
+  <nav aria-label="Main"><a href="#today">Each day</a><a href="#moods">Moods</a><a href="#growing">Growing</a><a href="#plans">Plans</a></nav>
 </header>
+<div class="dial" aria-hidden="true"><svg viewBox="0 0 120 58"><path class="arc" d="M6 52A54 46 0 0 1 114 52"/><path class="gone" d="M6 52A54 46 0 0 1 114 52" pathLength="1"/><path class="ground" d="M0 52H120"/><g class="orb"><circle r="5.5"/></g></svg><span></span></div>
 
 <main id="main">
 
-<section class="wrap still">
-  <blockquote>
-    <p>“Be still, and know that I am&nbsp;God.”</p>
-    <cite>Psalm 46:10</cite>
-  </blockquote>
-  <p class="big">Adriel is a quiet place to meet Him each day. You say how your heart is. You read a verse, sit with a short word, and pray. You take one small step. Then you go and live the rest of the day with&nbsp;Him.</p>
-</section>
-
-<section class="wrap split" id="today">
-  <figure class="phone"><img data-shot="today" src="assets/screens/today-day.webp" width="780" height="1688" alt="Adriel’s Today screen: a tree in blossom in a green meadow, and today’s verse, word, prayer and step below it" loading="lazy"></figure>
-  <div>
-    <h2>Today with God</h2>
-    <p>Six small parts, about two minutes in all. Do one or do them all. Each one feeds what is growing.</p>
-    <ol class="parts">
-      <li><svg><use href="assets/icons.svg#sunrise"/></svg><div><h3>Check in</h3><p>Say how your heart is. The whole landscape answers.</p></div></li>
-      <li><svg><use href="assets/icons.svg#book"/></svg><div><h3>Verse</h3><p>One verse, chosen for the way you feel.</p></div></li>
-      <li><svg><use href="assets/icons.svg#leaf"/></svg><div><h3>Word</h3><p>A few honest sentences to sit with.</p></div></li>
-      <li><svg><use href="assets/icons.svg#hands"/></svg><div><h3>Prayer</h3><p>Words to begin with, or your own.</p></div></li>
-      <li><svg><use href="assets/icons.svg#steps"/></svg><div><h3>Step</h3><p>One small thing to do before tonight.</p></div></li>
-      <li><svg><use href="assets/icons.svg#adriel"/></svg><div><h3>Adriel</h3><p>A companion, when you want to talk it through.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="wrap split moods" id="moods">
-  <div>
-    <h2 id="heart">How is your heart today?</h2>
-    <p>Nine feelings, and a landscape for each. Whatever you bring, Adriel starts there, with a verse for that very feeling. Choose one.</p>
-    <div class="chips" role="radiogroup" aria-labelledby="heart"></div>
-  </div>
-  <div class="window mood-window">
-    <div class="scene" data-mood="peaceful"></div>
-    <div class="mood-card glass" aria-live="polite">
-      <p class="cap" id="mood-world">Sage Meadow</p>
-      <p class="mood-line" id="mood-line">Still and steady. Rest in Him today.</p>
-      <p class="mood-verse" id="mood-verse">“Peace I leave with you. My peace I give to you; not as the world gives, I give to you.”</p>
-      <p class="ref" id="mood-ref">John 14:27</p>
+<section class="ch hero" id="top" data-ch="hero">
+  <div class="pin">
+    <h1><span>Every faith begins</span> <span>as a seed.</span></h1>
+    <div class="hero-foot">
+      <p class="lead">Two quiet minutes with God each day. Watch what He grows in&nbsp;you.</p>
+      <p class="soon">Coming soon to iPhone and&nbsp;Android</p>
     </div>
   </div>
 </section>
 
-<section class="wrap" id="daylight">
-  <div class="head">
-    <h2>It keeps the hours with you</h2>
-    <p>Adriel follows your own sunrise and sunset. Open it early and the meadow is waking. Open it when you can’t sleep and the stars are out. <span id="sun-times"></span></p>
+<section class="ch still" data-ch="still">
+  <div class="pin">
+    <blockquote><p class="lit"><span>“Be</span> <span>still,</span> <span>and</span> <span>know</span> <span>that</span> <span>I</span> <span>am</span> <span>God.”</span></p><cite>Psalm 46:10</cite></blockquote>
+    <p class="after">Adriel is a quiet place to meet Him each day. You say how your heart is. You read a verse, sit with a short word, and pray. You take one small step. Then you go and live the rest of the day with&nbsp;Him.</p>
   </div>
-  <div class="hours" role="group" aria-label="Seven lights of the day. Choose one and this page follows."></div>
-  <p class="hint"><b id="light-name">Morning.</b> Choose a light, and this whole page follows it, the way the app does.</p>
 </section>
 
-<section class="growing" id="growing">
-  <div class="wrap grow-grid">
+<section class="ch today" id="today" data-ch="today">
+  <div class="pin">
+    <div class="today-words">
+      <h2>Today with God</h2>
+      <p>Six small parts, about two minutes in all. Do one or do them all. Each one feeds what is&nbsp;growing.</p>
+      <ol class="parts">
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#sunrise"/></svg><h3>Check in</h3><p>Say how your heart is. The whole landscape answers.</p></li>
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#book"/></svg><h3>Verse</h3><p>One verse, chosen for the way you feel.</p></li>
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#leaf"/></svg><h3>Word</h3><p>A few honest sentences to sit with.</p></li>
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#hands"/></svg><h3>Prayer</h3><p>Words to begin with, or your own.</p></li>
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#steps"/></svg><h3>Step</h3><p>One small thing to do before tonight.</p></li>
+      <li><svg aria-hidden="true"><use href="assets/icons.svg#adriel"/></svg><h3>Adriel</h3><p>A companion, when you want to talk it through.</p></li>
+      </ol>
+    </div>
+    <div class="phone-stage"><div class="phone"><div class="glassy">
+      <img src="assets/screens/part-checkin.webp" width="640" height="1385" alt="Check in: “How is your heart this morning?” with a meadow named Peaceful">
+      <img src="assets/screens/part-verse.webp" width="640" height="1385" alt="Today’s verse, John 14:27" loading=lazy>
+      <img src="assets/screens/part-word.webp" width="640" height="1385" alt="A short word about the verse" loading=lazy>
+      <img src="assets/screens/part-prayer.webp" width="640" height="1385" alt="A short prayer, with room to add your own words" loading=lazy>
+      <img src="assets/screens/part-step.webp" width="640" height="1385" alt="One small step: take five minutes outside" loading=lazy>
+      <img src="assets/screens/part-adriel.webp" width="640" height="1385" alt="A conversation with Adriel about a dad’s surgery" loading=lazy>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="ch moods" id="moods" data-ch="moods">
+  <div class="pin">
+    <div class="moods-words">
+      <h2 id="heart">How is your heart today?</h2>
+      <p>Whatever you bring, Adriel starts there. Choose a feeling, and the land answers.</p>
+      <div class="feelings" role="radiogroup" aria-labelledby="heart"><button type="button" role="radio" data-id="happy" aria-checked="false" tabindex="-1">Great</button> <button type="button" role="radio" data-id="peaceful" aria-checked="true" tabindex="0">Peaceful</button> <button type="button" role="radio" data-id="hopeful" aria-checked="false" tabindex="-1">Hopeful</button> <button type="button" role="radio" data-id="grateful" aria-checked="false" tabindex="-1">Grateful</button> <button type="button" role="radio" data-id="seeking" aria-checked="false" tabindex="-1">Seeking</button> <button type="button" role="radio" data-id="anxious" aria-checked="false" tabindex="-1">Anxious</button> <button type="button" role="radio" data-id="overwhelmed" aria-checked="false" tabindex="-1">Stressed</button> <button type="button" role="radio" data-id="confused" aria-checked="false" tabindex="-1">Unsure</button> <button type="button" role="radio" data-id="grieving" aria-checked="false" tabindex="-1">Grieving</button> </div>
+    </div>
+    <div class="answer" aria-live="polite">
+      <p class="line" id="mood-line">Still and steady. Rest in Him today.</p>
+      <p class="verse"><span id="mood-verse">“Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.”</span> <b id="mood-ref">John 14:27</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="ch growing" id="growing" data-ch="growing">
+  <div class="pin">
     <div class="grow-words">
-      <h2>Days add up.<br>Nothing resets.</h2>
-      <p>Your first day with God plants a seed. After that it grows a little each day you come: a leaf, a branch, a blossom, then fruit, and the first nine are the fruit of the Spirit.</p>
-      <p>There is no streak to lose. Quiet days tire it, and coming back revives it. It never dies.</p>
-      <div class="toggle" role="group" aria-label="How the plant looks">
-        <button type="button" data-wilt="0" aria-pressed="true">Cared for</button><button type="button" data-wilt="1" aria-pressed="false">After quiet days</button>
-      </div>
+      <h2>Days add up. Nothing&nbsp;resets.</h2>
+      <p>It grows a little each day you come: a leaf, a branch, a blossom, then fruit. The first nine are the fruit of the Spirit.</p>
+      <p>There is no streak to lose. Quiet days tire it, and coming back revives it. It never&nbsp;dies.</p>
+      <button type="button" class="quiet" aria-pressed="false">See it after quiet days</button>
     </div>
-    <div class="grow-stage">
-      <div class="plant" id="grow-plant" role="img" aria-labelledby="grow-name"></div>
-      <div class="grow-panel glass">
-        <p class="grow-day" id="grow-day">Day 34</p>
-        <p id="grow-name">A tree in blossom</p>
-        <input type="range" id="days" min="0" max="100" step="1" value="62" aria-label="Days with God">
-        <div class="grow-ends" aria-hidden="true"><span>A seed</span><span>Four months</span></div>
-      </div>
+    <div class="count"><p class="day"><span>Day</span> <b id="day">24</b></p><p id="stage-name">A young tree</p></div>
+    <svg class="stems" aria-hidden="true"></svg>
+    <ul class="fruits" aria-label="The fruit of the Spirit"><li>love</li><li>joy</li><li>peace</li><li>patience</li><li>kindness</li><li>goodness</li><li>faithfulness</li><li>gentleness</li><li>self-control</li></ul>
+  </div>
+</section>
+
+<section class="ch pray" id="pray" data-ch="pray">
+  <div class="pin">
+    <div class="side">
+      <h2>Come as you&nbsp;are</h2>
+      <p>Breathe. Rest in one line of Scripture. Then tell Him what’s on your heart, out loud or in writing. Keep a list of what you’re praying for, and thank Him when the answer&nbsp;comes.</p>
+    </div>
+    <div class="breath" aria-hidden="true"><i></i><i></i><i></i><span class="in">Breathe in</span><span class="out">and slowly out</span></div>
+  </div>
+</section>
+
+<section class="ch talk" id="talk" data-ch="talk">
+  <div class="pin">
+    <div class="chat" role="img" aria-label="An example conversation. Someone writes that their dad’s surgery is on Thursday and they can’t stop thinking about it. Adriel answers with Philippians 4:6.">
+      <p class="me">My dad’s surgery is on Thursday. I can’t stop thinking about it.</p>
+      <p class="it">Oh, that’s close now, and the waiting is awful. Is anyone going with you?</p>
+      <p class="me">My sister is. I just don’t know how to pray about it.</p>
+      <div class="it"><p>I’m glad she’ll be there. Say it to God the way you said it to me; Philippians 4 says to bring Him the very thing you’re anxious about.</p><blockquote>“In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.” <b>Philippians 4:6</b></blockquote></div>
+    </div>
+    <div class="side">
+      <h2>Talk it through</h2>
+      <p>Adriel is an AI companion that knows the Bible and remembers what you’ve told it. Bring a hard question or a hard day. The answers are short and warm, and where churches disagree, it says&nbsp;so.</p>
     </div>
   </div>
 </section>
 
-<section class="wrap panels" aria-label="Prayer, Adriel, the Bible and letters">
-  <article class="panel">
-    <h2>Come as you are</h2>
-    <p>Breathe. Rest in one line of Scripture. Then tell Him what’s on your heart, out loud or in writing. Keep a list of what you’re praying for, and thank Him when the answer comes.</p>
-    <figure class="phone"><img data-shot="still" src="assets/screens/still-day.webp" width="780" height="1688" alt="The start of a prayer: a slow breathing circle and the words “Be still, and know that I am God.”" loading="lazy"></figure>
-  </article>
-  <article class="panel">
-    <h2>Talk it through</h2>
-    <p>Adriel is an AI companion that knows the Bible and remembers what you’ve told it. Bring a hard question or a hard day. The answers are short and warm, and where churches disagree, it says so.</p>
-    <figure class="phone"><img data-shot="adriel" src="assets/screens/adriel-day.webp" width="780" height="1960" alt="An example conversation: someone is anxious about their dad’s surgery, and Adriel answers with Philippians 4:6" loading="lazy"></figure>
-  </article>
-  <article class="panel">
-    <h2>The whole Bible</h2>
-    <p>Read it in the Berean Standard Bible, the World English Bible or the King James. Tap a verse to keep it, share it, or ask what it means.</p>
-    <figure class="phone"><img data-shot="bible" src="assets/screens/bible-day.webp" width="780" height="1688" alt="Psalm 23 in Adriel’s Bible" loading="lazy"></figure>
-  </article>
-  <article class="panel">
-    <h2>A letter on Sunday</h2>
-    <p>With Adriel Plus, a letter comes on Sunday evening about the week you had with God: what you prayed for, what you came back to, and one verse to carry into the next.</p>
-    <figure class="phone"><img src="assets/screens/letter.webp" width="780" height="1688" alt="An example weekly letter, ending with Isaiah 40:31" loading="lazy"></figure>
-  </article>
+<section class="ch psalm" id="bible" data-ch="psalm">
+  <div class="pin">
+    <blockquote>
+      <p class="lit"><span>Even</span> <span>though</span> <span>I</span> <span>walk</span> <span>through</span> <span>the</span> <span>valley</span> <span>of</span> <span>the</span> <span>shadow</span> <span>of</span> <span>death,</span> <span>I</span> <span>will</span> <span>fear</span> <span>no</span> <span>evil,</span> <mark><span>for</span> <span>you</span> <span>are</span> <span>with</span> <span>me.</span></mark></p>
+      <cite>Psalm 23:4</cite>
+    </blockquote>
+    <div class="psalm-foot"><h2>The whole Bible</h2><p>Read it in the Berean Standard Bible, the World English Bible or the King James. Tap a verse to keep it, share it, or ask what it&nbsp;means.</p></div>
+  </div>
 </section>
 
-<section class="places" id="places">
-  <div class="wrap head">
-    <h2>Stay a while, and the land opens</h2>
-    <p>Days with God open new places, each named for a verse. The seasons follow. They can’t be bought, only walked to.</p>
+<section class="ch hours" id="daylight" data-ch="hours">
+  <div class="pin">
+    <div class="hours-words">
+      <h2>It keeps the hours with&nbsp;you</h2>
+      <p>Adriel follows your own sunrise and sunset. Open it early and the meadow is waking. Open it when you can’t sleep and the stars are&nbsp;out.</p>
+    </div>
+    <svg class="path" aria-hidden="true"><path/></svg>
+    <input type="range" id="hour" min="4.5" max="21.5" step="0.05" value="18" aria-label="Time of day. Move the sun.">
+    <div class="sun" aria-hidden="true"><i></i><span>Drag the sun</span></div>
+    <div class="hours-foot"><p id="sun-times"></p><button type="button" id="my-sky">Show my sky now</button></div>
   </div>
-  <div class="wrap place-row"></div>
-  <div class="wrap season-row"></div>
 </section>
 
-<section class="wrap" id="plans">
-  <div class="head">
-    <h2>The heart of it is free</h2>
-    <p>Time with God shouldn’t wait behind a payment. Plus is there when you want more of Adriel.</p>
+<section class="ch places" id="places" data-ch="places">
+  <div class="pin">
+    <div class="places-words">
+      <h2>Stay a while, and the land&nbsp;opens</h2>
+      <p>Days with God open new places, each named for a verse. The seasons follow. They can’t be bought, only walked&nbsp;to.</p>
+    </div>
+    <div class="walk"><div class="arches">
+      <article class="arch"><figure><img src="assets/places/olive.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Olive Grove</h3><p>7 days with God</p><p>I am like a green olive tree in God’s house. <b>Psalm 52:8</b></p></article>
+      <article class="arch"><figure><img src="assets/places/galilee.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Galilee Shore</h3><p>14 days with God</p><p>‘Peace! Be still!’ The wind ceased, and there was a great calm. <b>Mark 4:39</b></p></article>
+      <article class="arch"><figure><img src="assets/places/cedar.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Cedar Heights</h3><p>21 days with God</p><p>He will grow like a cedar in Lebanon. <b>Psalm 92:12</b></p></article>
+      <article class="arch"><figure><img src="assets/places/pasture.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Green Pastures</h3><p>30 days with God</p><p>He makes me lie down in green pastures. <b>Psalm 23:2</b></p></article>
+      <article class="arch"><figure><img src="assets/places/vineyard.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>The Vineyard</h3><p>50 days with God</p><p>I am the vine. You are the branches. <b>John 15:5</b></p></article>
+      <article class="arch wide"><figure><img src="assets/places/spring.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Spring</h3><p>60 days with God</p></article>
+      <article class="arch wide"><figure><img src="assets/places/rain.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Rainy Season</h3><p>90 days with God</p></article>
+      <article class="arch wide"><figure><img src="assets/places/summer.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Summer</h3><p>120 days with God</p></article>
+      <article class="arch wide"><figure><img src="assets/places/autumn.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Autumn</h3><p>180 days with God</p></article>
+      <article class="arch wide"><figure><img src="assets/places/winter.webp" width="663" height="908" loading="lazy" decoding="async" alt=""></figure><h3>Winter</h3><p>240 days with God</p></article>
+    </div></div>
   </div>
-  <div class="plans">
-    <article class="plan glass">
-      <h3>Free</h3>
-      <p class="price">$0</p>
-      <p class="sub">For as long as you like</p>
-      <ul>
-        <li>Today with God, every day, written for you at your first check-in</li>
-        <li>The whole Bible</li>
-        <li>Guided prayer, your prayer list, and all you keep</li>
-        <li>Your plant, every place and every season</li>
-        <li>Three messages with Adriel a day</li>
-      </ul>
-    </article>
-    <article class="plan glass plus">
-      <h3>Adriel Plus</h3>
-      <p class="price">$59.99 <span>a year</span></p>
-      <p class="sub">About $5 a month, or $7.99 month by month. The first 7 days are free.</p>
-      <ul>
-        <li>Everything in Free</li>
-        <li>Talk with Adriel any time, within fair use</li>
-        <li>A letter about your week, every Sunday</li>
-        <li>A day written for you every time you check in</li>
-      </ul>
-    </article>
-  </div>
-  <p class="hint">Prices in US dollars. Your store will show its own.</p>
 </section>
 
-<section class="wrap promises">
-  <h2>What you can count on</h2>
-  <dl>
-    <div><dt><svg><use href="assets/icons.svg#heart"/></svg>It points past itself</dt><dd>Adriel never takes the place of your church, a pastor, a doctor or the people who love you.</dd></div>
-    <div><dt><svg><use href="assets/icons.svg#adriel"/></svg>It says what it is</dt><dd>Adriel is an AI and can be wrong, so check what matters to you. If your words suggest you’re in danger, it shows you people to call.</dd></div>
-    <div><dt><svg><use href="assets/icons.svg#lock"/></svg>You decide what it reads</dt><dd>The AI uses what you write only if you say yes, and you can turn it off. Your information is never sold, and there are no adverts.</dd></div>
-    <div><dt><svg><use href="assets/icons.svg#sprout"/></svg>It’s yours to end</dt><dd>Delete your account in Settings, and what’s in it is deleted. Adriel is for people 18 and over.</dd></div>
-  </dl>
+<section class="ch letter" id="letter" data-ch="letter">
+  <div class="pin">
+    <div class="side">
+      <h2>A letter on Sunday</h2>
+      <p>With Adriel Plus, a letter comes on Sunday evening about the week you had with God: what you prayed for, what you came back to, and one verse to carry into the&nbsp;next.</p>
+    </div>
+    <div class="paper-stage"><article class="paper" aria-label="An example letter">
+      <p class="hi">Dear Grace,</p>
+      <p>You came every day this week, even on Wednesday, when you said you were anxious and stayed only long enough to pray.</p>
+      <p>You’ve been praying for your dad since the start of the month. On Friday you wrote down three things you were thankful for, and he was one of them.</p>
+      <p>Go gently into this week.</p>
+      <blockquote>“but those who wait for the LORD will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.” <b>Isaiah 40:31</b></blockquote>
+      <p class="bye">Adriel</p>
+    </article></div>
+  </div>
+</section>
+
+<section class="ch plans" id="plans" data-ch="plans">
+  <div class="wide">
+    <h2>The heart of it is&nbsp;free</h2>
+    <p class="under">Time with God shouldn’t wait behind a payment. Plus is there when you want more of&nbsp;Adriel.</p>
+    <div class="two">
+      <article class="free">
+        <h3>Free</h3>
+        <p class="price">$0 <span>for as long as you like</span></p>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today with God, every day, written for you at your first check-in</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The whole Bible</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Guided prayer, your prayer list, and all you keep</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your plant, every place and every season</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Three messages with Adriel a day</span></li></ul>
+      </article>
+      <article class="plus">
+        <h3>Adriel Plus</h3>
+        <p class="price">$59.99 <span>a year</span></p>
+        <p class="sub">About $5 a month, or $7.99 month by month. The first 7 days are free.</p>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Everything in Free</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Talk with Adriel any time, within fair use</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A letter about your week, every Sunday</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 10.8c2 1 3.3 2.4 4.3 4.200C9.8 10.3 12.6 7 16.8 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A day written for you every time you check in</span></li></ul>
+      </article>
+    </div>
+    <p class="note">Prices in US dollars. Your store will show its own.</p>
+  </div>
+</section>
+
+<section class="ch promises" data-ch="promises">
+  <div class="wide">
+    <h2>What you can count&nbsp;on</h2>
+    <dl>
+      <div><dt>It points past itself</dt><dd>Adriel never takes the place of your church, a pastor, a doctor or the people who love you.</dd></div>
+      <div><dt>It says what it is</dt><dd>Adriel is an AI and can be wrong, so check what matters to you. If your words suggest you’re in danger, it shows you people to call.</dd></div>
+      <div><dt>You decide what it reads</dt><dd>The AI uses what you write only if you say yes, and you can turn it off. Your information is never sold, and there are no adverts.</dd></div>
+      <div><dt>It’s yours to end</dt><dd>Delete your account in Settings, and what’s in it is deleted. Adriel is for people 18 and over.</dd></div>
+    </dl>
+  </div>
 </section>
 
 </main>
 
-<footer class="stage end">
-  <div class="sky" aria-hidden="true"><i class="stars"></i><i class="sun"></i><i class="moon"></i><i class="veil"></i></div>
-  <div class="land" aria-hidden="true"></div>
-  <div class="wrap end-words">
-    <svg class="orb" viewBox="0 0 56 60" aria-hidden="true"><path fill="currentColor" mask="url(#stones)" d="M3 30a25 25 0 1 1 50 0 25 25 0 1 1-50 0z"/></svg>
-    <h2>“Thus far the L<span class="sc">ord</span> has helped&nbsp;us.”</h2>
-    <p class="ref">1 Samuel 7:12</p>
-    <p>Samuel set up a stone there, so people would stop and remember. That is what the three stones in our mark are for.</p>
-    <p class="soon">Adriel is coming soon to iPhone and Android</p>
-  </div>
-  <div class="plant end-plant" data-growth="0.3" role="img" aria-label="A seed resting in the ground"></div>
-  <div class="wrap foot">
-    <p>© 2026 Sam Cladson</p>
-    <p>Scripture from the World English Bible and the Berean Standard Bible.</p>
+<footer class="ch end" data-ch="end">
+  <div class="pin">
+    <blockquote><p>“Thus far the L<span class="sc">ord</span> has helped&nbsp;us.”</p><cite>1 Samuel 7:12</cite></blockquote>
+    <p class="why">Samuel set up a stone there, so people would stop and remember. That is what the three stones in our mark are&nbsp;for.</p>
+    <p class="soon">Adriel is coming soon to iPhone and&nbsp;Android</p>
+    <div class="foot"><p>© 2026 Sam Cladson</p><p>Scripture from the World English Bible and the Berean Standard Bible.</p></div>
   </div>
 </footer>
 </body>
