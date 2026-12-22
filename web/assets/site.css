@@ -270,7 +270,7 @@ a{color:inherit;text-decoration:none}
   .hero h1{padding-top:clamp(82px,13svh,120px);font-size:clamp(44px,min(14vw,9.6svh),92px)}
   .hero-foot{position:static;width:auto;text-align:center;margin-top:18px}
   .hero-foot .lead{max-width:18em;margin-inline:auto}
-  .hero-foot .soon{position:absolute;left:var(--edge);bottom:26px;margin:0;max-width:9.6em;text-align:left;font-size:15px}
+  .hero-foot .soon{position:absolute;left:var(--edge);bottom:26px;margin:0;max-width:6.5em;text-align:left;font-size:15px}
   .still .pin>*{max-width:none;right:var(--edge)}
   .still blockquote,.still .after{top:clamp(92px,15svh,140px);translate:none}
   .still .lit{font-size:clamp(46px,min(14.6vw,9.4svh),100px)}

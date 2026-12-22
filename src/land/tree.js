@@ -105,7 +105,7 @@ export function tree(U, leaves, shape = 1999) {
       vec3 green=mix(vec3(.2,.33,.1),vec3(.36,.5,.17),f);float woody=smoothstep(8.,17.,uG-vL*3.);
       vec3 c=mix(green,bark,woody);vec3 n=normalize(vN+vec3(g-.5,(f-.5)*.5,noise(vS*9.)-.5)*.7*woody);
       float dif=clamp(dot(n,uLightDir)*.75+.25,0.,1.);float under=mix(1.,.55,smoothstep(1.4,3.2,vP.y)*step(20.,uG));
-      float rim=pow(1.-abs(dot(vN,normalize(uEye-vP))),3.)*pow(max(dot(normalize(vP-uEye),uLightDir),0.),2.);
+      float rim=pow(max(1.-abs(dot(normalize(vN),normalize(uEye-vP))),0.),3.)*pow(max(dot(normalize(vP-uEye),uLightDir),0.),2.);
       c*=uAmb*under*.95+uLightCol*dif*under;c+=uLightCol*rim*.32;o=vec4(air(c,vP),0.);}`,
   }));
 

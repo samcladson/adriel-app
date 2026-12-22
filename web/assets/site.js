@@ -260,9 +260,12 @@ function name() {
   const small = narrow.matches, gap = small ? 30 : clamp(H * 0.058, 30, 52), out = reach + (small ? 24 : clamp(W * 0.052, 40, 96));
   sides.forEach((side, k) => {
     const top = Math.min(...at.map((p) => p.y)), low = Math.max(...at.map((p) => p.y)), step = Math.max(gap, (low - top) / side.length), y0 = (top + low) / 2 - (step * (side.length - 1)) / 2;
-    let box = null;
+    let box = null, above = -99;
     side.forEach((i, n) => {
-      const li = fruits[i], w = li.offsetWidth, y = y0 + n * step, edge = k ? Math.min(W - w - 14, mid + out) : Math.max(w + 14, mid - out), on = ripe(i), p = at[i];
+      const li = fruits[i], w = li.offsetWidth, edge = k ? Math.min(W - w - 14, mid + out) : Math.max(w + 14, mid - out), on = ripe(i), p = at[i];
+      // A name never lies on a fruit, its own or another's: it steps down or up to where it's clear.
+      const l0 = k ? edge : edge - w, clear = (y) => y - above > 21 && !at.some((q) => q.x > l0 - 9 && q.x < l0 + w + 9 && Math.abs(q.y - y) < 17);
+      const want = y0 + n * step, y = want + ([0, 6, -6, 12, -12, 18, -18, 24, -24, 30].find((d) => clear(want + d)) ?? 0); above = y;
       li.classList.toggle("on", on); lines[i].classList.toggle("on", on);
       li.style.transform = `translate(${(k ? edge : edge - w).toFixed(1)}px,${(y - li.offsetHeight / 2).toFixed(1)}px)`;
       const from = edge + (k ? -8 : 8), bend = from + (k ? -1 : 1) * Math.min(26, Math.abs(p.x - from) * 0.4);
