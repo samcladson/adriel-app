@@ -14,7 +14,9 @@ Live at https://samcladson.github.io/adriel-app/. Everything in `web/` is publis
 | The look | Edit `web/assets/site.css` |
 | The hours, views and movement | Edit `DAY` in `web/assets/site.js` |
 | The landscape | Edit `src/land`, then `node tools/build-land.mjs` |
-| The ten windows and the sunrise times, after the app changes | `node tools/build-world.mjs`, then `node tools/build-places.mjs` (needs the app beside this folder) |
+| The six screens in the phone, after the app changes | In the app: `npx expo start --web --port 8090`. Then here: `node tools/build-screens.mjs`. The words in them are made up (`tools/sample.mjs`) |
+| The ten windows, after the app's landscape changes | `node tools/build-places.mjs` (needs the app beside this folder) |
+| The app's marks and the sunrise times | `node tools/build-app.mjs` (needs the app beside this folder) |
 | The loading picture, stills and sharing card | Serve `web/`, then `node tools/build-stills.mjs <address>` |
 | The legal pages | `node tools/build-legal.mjs`. It won't write them while anything is still blank |
 

@@ -200,7 +200,7 @@ for (const k of ["pointerup", "pointercancel"]) bar.addEventListener(k, () => { 
 let path = [];
 let place = null;
 // The visitor's own sunrise and sunset, guessed from the time zone as the app does. Nothing is sent anywhere.
-const app = () => (place ??= import("./sun.js").then((A) => { const now = new Date(), w = A.whereFromZone(now), s = A.sunTimes(now, w.lat, w.lng) ?? { rise: 6.5, set: 18.5 }; return s; }));
+const app = () => (place ??= import("./sun.js").then((A) => { const now = new Date(), w = A.whereFromZone(now); return A.todaysLight(w, now); }));
 $("#my-sky").addEventListener("click", async () => {
   const { rise, set } = await app(), d = new Date(), h = d.getHours() + d.getMinutes() / 60;
   // their day, laid over this one: their sunrise is our sunrise
